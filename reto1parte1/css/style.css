@@ -183,7 +183,7 @@ footer {
 
 
 
-/* AJUSTES DE LA PAGINA DE PERFIL */
+
 
 .profile-page section {
     width: 100%;
@@ -233,7 +233,7 @@ footer {
     box-sizing: border-box;
 }
 
-/* AJUSTES PARA PANTALLAS PEQUEÑAS */
+
 
 @media (max-width: 700px) {
 
@@ -261,4 +261,14 @@ footer {
         padding: 18px;
     }
 
+}
+.student-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.logo-link {
+    display: inline-block;
+    text-decoration: none;
 }
