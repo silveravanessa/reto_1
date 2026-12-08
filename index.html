@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>ATI[UCV]Log 2026-2</title>
+
+    <link rel="icon" sizes="32x32"
+        href="reto1parte1/icon/cropped-logonuevo-32x32.png">
+
+    <link rel="icon" sizes="192x192"
+        href="reto1parte1/icon/cropped-logonuevo-192x192.png">
+
+    <style>
+
+        @import url("reto1parte1/css/_theme.css");
+
+        body {
+            margin: 0;
+            font-family: var(--primary-font);
+            background-color: var(--grey-50);
+        }
+
+        
+
+        header {
+    background-color: var(--main-color);
+    border-bottom: 1px solid var(--accent-color);
+}
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 32px;
+            max-width: 1200px;
+            height: 64px;
+            box-sizing: border-box;
+            margin: 0 auto;
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            font-size: 13px;
+        }
+
+        .search-form {
+            display: flex;
+            width: 230px;
+            height: 28px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .search-form input {
+            flex: 1;
+            width: 0;
+            border: none;
+            padding: 0 12px;
+            outline: none;
+        }
+
+        .search-form button {
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: none;
+            width: 68px;
+            cursor: pointer;
+        }
+
+        .user-icon {
+            width: 34px;
+            height: 34px;
+        }
+
+        
+
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 32px;
+            box-sizing: border-box;
+        }
+
+        section h2 {
+            color: var(--grey-800);
+            font-size: 22px;
+            margin-top: 0;
+            margin-bottom: 14px;
+        }
+
+        .students-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px 34px;
+        }
+
+        .student-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .student-card img {
+            width: 100%;
+            aspect-ratio: 1.1 / 1;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .student-name {
+            padding: 8px;
+            font-size: 12px;
+            color: var(--black);
+            background-color: var(--white);
+        }
+
+        .card-footer {
+            height: 10px;
+            background-color: var(--main-color);
+        }
+
+        
+
+        footer {
+            border-top: 1px solid var(--grey-100);
+            text-align: center;
+            padding: 22px 10px;
+            color: var(--grey-200);
+            font-size: 11px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+
+            <div class="logo">
+                ATI<span>[UCV]</span>Log
+            </div>
+
+            <form class="search-form">
+                <input type="text" name="nombre" placeholder="Nombre...">
+                <button type="submit">Buscar</button>
+            </form>
+
+            <img class="user-icon"
+                src="reto1parte1/icon/userIcon.svg"
+                alt="Usuario">
+
+        </nav>
+    </header>
+
+    <section>
+
+        <h2>Semestre 2026-2</h2>
+
+        <div class="students-list">
+
+            <div class="student-card">
+                <img src="29619836/29619836.jpg" alt="Vanessa Silvera">
+                <div class="student-name">Vanessa Silvera</div>
+                <div class="card-footer"></div>
+            </div>
+
+            <div class="student-card">
+                <img src="reto1parte1/Dummies/Dummy1.png" alt="Helena Torres">
+                <div class="student-name">Helena Torres</div>
+                <div class="card-footer"></div>
+            </div>
+
+            <div class="student-card">
+                <img src="reto1parte1/Dummies/Dummy2.png" alt="Carlos Blanco">
+                <div class="student-name">Carlos Blanco</div>
+                <div class="card-footer"></div>
+            </div>
+
+            <div class="student-card">
+                <img src="reto1parte1/Dummies/Dummy3.png" alt="Juan Gutierrez">
+                <div class="student-name">Juan Gutierrez</div>
+                <div class="card-footer"></div>
+            </div>
+
+            <div class="student-card">
+                <img src="reto1parte1/Dummies/Dummy4.png" alt="Isabel Contreras">
+                <div class="student-name">Isabel Contreras</div>
+                <div class="card-footer"></div>
+            </div>
+
+            <div class="student-card">
+                <img src="reto1parte1/Dummies/Dummy5.png" alt="Gabriel Vargas">
+                <div class="student-name">Gabriel Vargas</div>
+                <div class="card-footer"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Copyright © 2026 Escuela de computación - ATI. Todos los derechos reservados
+    </footer>
+
+</body>
+
+</html>
