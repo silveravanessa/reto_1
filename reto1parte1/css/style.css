@@ -272,3 +272,21 @@ footer {
     display: inline-block;
     text-decoration: none;
 }
+
+.student-card {
+    transition: transform 0.3s ease;
+}
+
+.student-card:hover {
+    transform: scale(1.05) rotate(5deg);
+    position: relative;
+    z-index: 2;
+}
+
+.card-footer {
+    transition: background-color 0.3s ease;
+}
+
+.student-card:hover .card-footer {
+    background-color: var(--accent-color);
+}
