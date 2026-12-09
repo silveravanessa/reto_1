@@ -4,6 +4,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Vanessa Silvera</title>
 
@@ -18,18 +19,17 @@
 
 </head>
 
-<body class="profile-page"></body>
+<body class="profile-page">
 
     <header>
         <nav>
 
             <a href="../index.html" class="logo-link">
+                <div class="logo">
+                    ATI<span>[UCV]</span>Log
+                </div>
+            </a>
 
-    <div class="logo">
-        ATI<span>[UCV]</span>Log
-    </div>
-
-</a>
             <form class="search-form">
                 <input type="text" name="nombre" placeholder="Nombre...">
                 <button type="submit">Buscar</button>
@@ -39,6 +39,12 @@
                 src="../reto1parte1/icon/userIcon.svg"
                 alt="Usuario">
 
+            <div class="menu-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
         </nav>
     </header>
 
@@ -46,9 +52,18 @@
 
         <div class="profile-container">
 
-            <div class="profile-image">
-                <img src="29619836.jpg" alt="Vanessa Silvera">
-            </div>
+            
+<div class="profile-image">
+
+    <picture>
+        <source media="(max-width: 768px)"
+                srcset="29619836Small.jpg">
+
+        <img src="29619836Big.jpg" alt="Vanessa Silvera">
+    </picture>
+
+</div>
+
 
             <div class="profile-info">
 
