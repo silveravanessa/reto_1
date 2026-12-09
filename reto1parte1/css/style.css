@@ -115,6 +115,7 @@ section h2 {
     border-radius: 12px;
     overflow: hidden;
     transition: transform 0.3s ease;
+    cursor: pointer;
 }
 
 .student-card img {
