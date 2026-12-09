@@ -1,0 +1,15 @@
+
+const profile = {
+    "name": "Vanessa Silvera",
+    "description": "Soy estudiante de la Escuela de Computación de la Universidad Central de Venezuela (UCV) y también me desempeño como preparadora de la asignatura Interacción Humano-Computador. Además, soy bailarina, profesora de danza nacionalista e instructora certificada de bailoterapia. Entre mis intereses también se encuentra el motociclismo, especialmente MotoGP.",
+    "color": "Vinotinto",
+    "book": ["Muchas vidas, muchos maestros"],
+    "music": ["Variado, no tengo uno en particular."],
+    "video_game": ["League of Legends", "Stardew Valley", "Company of Heroes 2"],
+    "language": ["C++", "C", "PHP", "Java", "JavaScript", "Python"],
+    "email": "vanevalensin@gmail.com",
+    "ci": "29619836",
+    "gender": "femenino",
+    "birth_date": "06/12/2002",
+    "image_ext": ".jpg"
+};

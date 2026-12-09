@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -18,6 +17,9 @@
     <link rel="stylesheet"
         href="reto1parte1/css/style.css">
 
+    <script src="conf/configES.json"></script>
+    <script src="js/index.js" defer></script>
+
 </head>
 
 <body>
@@ -25,13 +27,11 @@
     <header>
         <nav>
 
-            <div class="logo">
-                ATI<span>[UCV]</span>Log
-            </div>
+            <div class="logo"></div>
 
             <form class="search-form">
-                <input type="text" name="nombre" placeholder="Nombre...">
-                <button type="submit">Buscar</button>
+                <input type="text" name="nombre" placeholder="">
+                <button type="submit"></button>
             </form>
 
             <img class="user-icon"
@@ -49,76 +49,13 @@
 
     <section>
 
-        <h2>Semestre 2026-2</h2>
+        <h2 id="semester-title"></h2>
 
-        <div class="students-list">
-
-            <!-- PERFIL DE VANESSA -->
-
-            <a href="29619836/profile.html" class="student-link">
-
-                <div class="student-card">
-
-                    <picture>
-                        <source media="(max-width: 768px)"
-                            srcset="29619836/29619836Small.jpg">
-
-                        <img src="29619836/29619836Big.jpg"
-                            alt="Vanessa Silvera">
-                    </picture>
-
-                    <div class="student-name">Vanessa Silvera</div>
-
-                    <div class="card-footer"></div>
-
-                </div>
-
-            </a>
-
-            <!-- ESTUDIANTES DUMMY -->
-
-            <div class="student-card">
-                <img src="reto1parte1/Dummies/Dummy1.png"
-                    alt="Helena Torres">
-                <div class="student-name">Helena Torres</div>
-                <div class="card-footer"></div>
-            </div>
-
-            <div class="student-card">
-                <img src="reto1parte1/Dummies/Dummy2.png"
-                    alt="Carlos Blanco">
-                <div class="student-name">Carlos Blanco</div>
-                <div class="card-footer"></div>
-            </div>
-
-            <div class="student-card">
-                <img src="reto1parte1/Dummies/Dummy3.png"
-                    alt="Juan Gutierrez">
-                <div class="student-name">Juan Gutierrez</div>
-                <div class="card-footer"></div>
-            </div>
-
-            <div class="student-card">
-                <img src="reto1parte1/Dummies/Dummy4.png"
-                    alt="Isabel Contreras">
-                <div class="student-name">Isabel Contreras</div>
-                <div class="card-footer"></div>
-            </div>
-
-            <div class="student-card">
-                <img src="reto1parte1/Dummies/Dummy5.png"
-                    alt="Gabriel Vargas">
-                <div class="student-name">Gabriel Vargas</div>
-                <div class="card-footer"></div>
-            </div>
-
-        </div>
+        <div class="students-list" id="students-list"></div>
 
     </section>
 
-    <footer>
-        Copyright © 2026 Escuela de computación - ATI. Todos los derechos reservados
-    </footer>
+    <footer></footer>
 
 </body>
 
