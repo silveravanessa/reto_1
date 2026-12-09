@@ -1,44 +1,78 @@
 
+function cargarConfiguracion(idioma, funcion) {
+
+    const archivo = document.createElement("script");
+
+    archivo.src = "conf/config" + idioma + ".json";
+
+    archivo.onload = funcion;
+
+    archivo.onerror = function() {
+        if (idioma !== "ES") {
+            cargarConfiguracion("ES", funcion);
+        }
+    };
+
+    document.head.appendChild(archivo);
+}
+
+
 function iniciarPerfil() {
 
-    const logo = document.querySelector(".logo");
-
-    logo.innerHTML = config.site[0] +
-        "<span>" + config.site[1] + "</span>" +
-        config.site[2];
-
-    document.querySelector(".search-form input").placeholder =
-        config.name + "...";
-
-    document.querySelector(".search-form button").textContent =
-        config.search;
-
-    document.querySelector("footer").textContent =
-        config.copyRight;
-
     const parametros = new URLSearchParams(window.location.search);
+
     const ci = parametros.get("ci");
 
-    const script = document.createElement("script");
+    let idioma = (parametros.get("lang") || "ES").toUpperCase();
 
-    script.src = ci + "/profile.json";
-
-    script.onload = function() {
-        mostrarPerfil(profile);
-    };
-
-    script.onerror = function() {
-        document.querySelector(".profile-info").textContent =
-            "No se encontró el perfil solicitado.";
-    };
-
-    if (!ci) {
-        document.querySelector(".profile-info").textContent =
-            "No se indicó una cédula en la dirección.";
-        return;
+    if (!["ES", "EN", "PT"].includes(idioma)) {
+        idioma = "ES";
     }
 
-    document.head.appendChild(script);
+    document.documentElement.lang = idioma.toLowerCase();
+
+    cargarConfiguracion(idioma, function() {
+
+        const logo = document.querySelector(".logo");
+
+        logo.innerHTML = config.site[0] +
+            "<span>" + config.site[1] + "</span>" +
+            config.site[2];
+
+        document.querySelector(".logo-link").href =
+            "index.html?lang=" + idioma;
+
+        document.querySelector(".search-form input").placeholder =
+            config.name + "...";
+
+        document.querySelector(".search-form button").textContent =
+            config.search;
+
+        document.querySelector("footer").textContent =
+            config.copyRight;
+
+        if (!ci) {
+            document.querySelector(".profile-info").textContent =
+                "No se indicó una cédula en la dirección.";
+            return;
+        }
+
+        const archivo = document.createElement("script");
+
+        archivo.src = ci + "/profile.json";
+
+        archivo.onload = function() {
+            mostrarPerfil(profile);
+        };
+
+        archivo.onerror = function() {
+            document.querySelector(".profile-info").textContent =
+                "No se encontró el perfil solicitado.";
+        };
+
+        document.head.appendChild(archivo);
+
+    });
 }
 
 

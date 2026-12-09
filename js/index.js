@@ -1,95 +1,132 @@
 
+function cargarConfiguracion(idioma, funcion) {
+
+    const archivo = document.createElement("script");
+
+    archivo.src = "conf/config" + idioma + ".json";
+
+    archivo.onload = funcion;
+
+    archivo.onerror = function() {
+        if (idioma !== "ES") {
+            cargarConfiguracion("ES", funcion);
+        }
+    };
+
+    document.head.appendChild(archivo);
+}
+
+
 function iniciarPagina() {
 
-    const logo = document.querySelector(".logo");
+    const parametros = new URLSearchParams(window.location.search);
 
-    logo.innerHTML = config.site[0] +
-        "<span>" + config.site[1] + "</span>" +
-        config.site[2];
+    let idioma = (parametros.get("lang") || "ES").toUpperCase();
 
-    document.title = config.site.join("") + " " + config.semester;
-
-    document.getElementById("semester-title").textContent =
-        config.semester;
-
-    document.querySelector(".search-form input").placeholder =
-        config.name + "...";
-
-    document.querySelector(".search-form button").textContent =
-        config.search;
-
-    document.querySelector("footer").textContent =
-        config.copyRight;
-
-    const lista = document.getElementById("students-list");
-
-    function mostrarPerfiles(datos) {
-
-        lista.innerHTML = "";
-
-        datos.forEach(function(perfil) {
-
-            const enlace = document.createElement("a");
-            enlace.className = "student-link";
-            enlace.href = "profile.html?ci=" + perfil.ci;
-
-            const tarjeta = document.createElement("div");
-            tarjeta.className = "student-card";
-
-            const picture = document.createElement("picture");
-
-            const source = document.createElement("source");
-            source.media = "(max-width: 768px)";
-            source.srcset = perfil.ci + "/" +
-                perfil.ci + "Small" + perfil.image_ext;
-
-            const imagen = document.createElement("img");
-            imagen.src = perfil.ci + "/" +
-                perfil.ci + "Big" + perfil.image_ext;
-            imagen.alt = perfil.name;
-
-            picture.appendChild(source);
-            picture.appendChild(imagen);
-
-            const nombre = document.createElement("div");
-            nombre.className = "student-name";
-            nombre.textContent = perfil.name;
-
-            const barra = document.createElement("div");
-            barra.className = "card-footer";
-
-            tarjeta.appendChild(picture);
-            tarjeta.appendChild(nombre);
-            tarjeta.appendChild(barra);
-
-            tarjeta.addEventListener("click", function() {
-                window.location.href = "profile.html?ci=" + perfil.ci;
-            });
-
-            enlace.appendChild(tarjeta);
-            lista.appendChild(enlace);
-
-        });
+    if (!["ES", "EN", "PT"].includes(idioma)) {
+        idioma = "ES";
     }
 
-    mostrarPerfiles(profiles);
+    document.documentElement.lang = idioma.toLowerCase();
 
-    const formulario = document.querySelector(".search-form");
+    cargarConfiguracion(idioma, function() {
 
-    formulario.addEventListener("submit", function(event) {
+        const logo = document.querySelector(".logo");
 
-        event.preventDefault();
+        logo.innerHTML = config.site[0] +
+            "<span>" + config.site[1] + "</span>" +
+            config.site[2];
 
-        const texto = formulario.querySelector("input").value.toLowerCase();
+        document.title = config.site.join("") + " " + config.semester;
 
-        const resultado = profiles.filter(function(perfil) {
-            return perfil.name.toLowerCase().includes(texto);
+        document.getElementById("semester-title").textContent =
+            config.semester;
+
+        document.querySelector(".search-form input").placeholder =
+            config.name + "...";
+
+        document.querySelector(".search-form button").textContent =
+            config.search;
+
+        document.querySelector("footer").textContent =
+            config.copyRight;
+
+        const lista = document.getElementById("students-list");
+
+        function mostrarPerfiles(datos) {
+
+            lista.innerHTML = "";
+
+            datos.forEach(function(perfil) {
+
+                const enlace = document.createElement("a");
+
+                enlace.className = "student-link";
+
+                const direccion = "profile.html?ci=" +
+                    perfil.ci + "&lang=" + idioma;
+
+                enlace.href = direccion;
+
+                enlace.addEventListener("click", function(event) {
+                    event.preventDefault();
+                    window.location.href = direccion;
+                });
+
+                const tarjeta = document.createElement("div");
+                tarjeta.className = "student-card";
+
+                const picture = document.createElement("picture");
+
+                const source = document.createElement("source");
+                source.media = "(max-width: 768px)";
+                source.srcset = perfil.ci + "/" +
+                    perfil.ci + "Small" + perfil.image_ext;
+
+                const imagen = document.createElement("img");
+                imagen.src = perfil.ci + "/" +
+                    perfil.ci + "Big" + perfil.image_ext;
+                imagen.alt = perfil.name;
+
+                picture.appendChild(source);
+                picture.appendChild(imagen);
+
+                const nombre = document.createElement("div");
+                nombre.className = "student-name";
+                nombre.textContent = perfil.name;
+
+                const barra = document.createElement("div");
+                barra.className = "card-footer";
+
+                tarjeta.appendChild(picture);
+                tarjeta.appendChild(nombre);
+                tarjeta.appendChild(barra);
+
+                enlace.appendChild(tarjeta);
+                lista.appendChild(enlace);
+
+            });
+        }
+
+        mostrarPerfiles(profiles);
+
+        const formulario = document.querySelector(".search-form");
+
+        formulario.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const texto = formulario.querySelector("input").value.toLowerCase();
+
+            const resultado = profiles.filter(function(perfil) {
+                return perfil.name.toLowerCase().includes(texto);
+            });
+
+            mostrarPerfiles(resultado);
+
         });
 
-        mostrarPerfiles(resultado);
-
     });
-
 }
 
 document.addEventListener("DOMContentLoaded", iniciarPagina);
