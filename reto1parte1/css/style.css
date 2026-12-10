@@ -525,3 +525,10 @@ footer {
     }
 
 }
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--accent-color);
+    margin: 24px 0;
+}

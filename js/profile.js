@@ -2,7 +2,6 @@
 function cargarConfiguracion(idioma, funcion) {
 
     const archivo = document.createElement("script");
-
     archivo.src = "conf/config" + idioma + ".json";
 
     archivo.onload = funcion;
@@ -20,7 +19,6 @@ function cargarConfiguracion(idioma, funcion) {
 function iniciarPerfil() {
 
     const parametros = new URLSearchParams(window.location.search);
-
     const ci = parametros.get("ci");
 
     let idioma = (parametros.get("lang") || "ES").toUpperCase();
@@ -42,14 +40,30 @@ function iniciarPerfil() {
         document.querySelector(".logo-link").href =
             "index.html?lang=" + idioma;
 
-        document.querySelector(".search-form input").placeholder =
-            config.name + "...";
+        const formulario = document.querySelector(".search-form");
+        const campo = formulario.querySelector("input");
 
-        document.querySelector(".search-form button").textContent =
-            config.search;
+        campo.placeholder = config.name + "...";
+        formulario.querySelector("button").textContent = config.search;
 
-        document.querySelector("footer").textContent =
-            config.copyRight;
+        formulario.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const texto = campo.value.trim();
+            const busqueda = new URLSearchParams();
+
+            if (texto) {
+                busqueda.set("query", texto);
+            }
+
+            busqueda.set("lang", idioma);
+
+            window.location.href = "index.html?" + busqueda.toString();
+
+        });
+
+        document.querySelector("footer").textContent = config.copyRight;
 
         if (!ci) {
             document.querySelector(".profile-info").textContent =
@@ -58,7 +72,6 @@ function iniciarPerfil() {
         }
 
         const archivo = document.createElement("script");
-
         archivo.src = ci + "/profile.json";
 
         archivo.onload = function() {
@@ -149,7 +162,6 @@ function mostrarPerfil(datos) {
 function agregarDato(contenedor, etiqueta, valor) {
 
     const parrafo = document.createElement("p");
-
     parrafo.textContent = etiqueta + ": " + valor;
 
     contenedor.appendChild(parrafo);

@@ -2,7 +2,6 @@
 function cargarConfiguracion(idioma, funcion) {
 
     const archivo = document.createElement("script");
-
     archivo.src = "conf/config" + idioma + ".json";
 
     archivo.onload = funcion;
@@ -20,7 +19,6 @@ function cargarConfiguracion(idioma, funcion) {
 function iniciarPagina() {
 
     const parametros = new URLSearchParams(window.location.search);
-
     let idioma = (parametros.get("lang") || "ES").toUpperCase();
 
     if (!["ES", "EN", "PT"].includes(idioma)) {
@@ -42,36 +40,39 @@ function iniciarPagina() {
         document.getElementById("semester-title").textContent =
             config.semester;
 
-        document.querySelector(".search-form input").placeholder =
-            config.name + "...";
+        const formulario = document.querySelector(".search-form");
+        const campo = formulario.querySelector("input");
 
-        document.querySelector(".search-form button").textContent =
-            config.search;
+        campo.placeholder = config.name + "...";
+        formulario.querySelector("button").textContent = config.search;
 
-        document.querySelector("footer").textContent =
-            config.copyRight;
+        document.querySelector("footer").textContent = config.copyRight;
 
         const lista = document.getElementById("students-list");
 
-        function mostrarPerfiles(datos) {
+        function mostrarPerfiles(datos, texto) {
 
             lista.innerHTML = "";
+
+            if (datos.length === 0) {
+
+                const mensaje = document.createElement("p");
+                mensaje.className = "no-results";
+                mensaje.textContent = config.noProfiles + " " + texto;
+
+                lista.appendChild(mensaje);
+                return;
+            }
 
             datos.forEach(function(perfil) {
 
                 const enlace = document.createElement("a");
-
                 enlace.className = "student-link";
 
                 const direccion = "profile.html?ci=" +
                     perfil.ci + "&lang=" + idioma;
 
                 enlace.href = direccion;
-
-                enlace.addEventListener("click", function(event) {
-                    event.preventDefault();
-                    window.location.href = direccion;
-                });
 
                 const tarjeta = document.createElement("div");
                 tarjeta.className = "student-card";
@@ -108,23 +109,28 @@ function iniciarPagina() {
             });
         }
 
-        mostrarPerfiles(profiles);
+        function buscarPerfiles() {
 
-        const formulario = document.querySelector(".search-form");
-
-        formulario.addEventListener("submit", function(event) {
-
-            event.preventDefault();
-
-            const texto = formulario.querySelector("input").value.toLowerCase();
+            const texto = campo.value.trim().toLowerCase();
 
             const resultado = profiles.filter(function(perfil) {
                 return perfil.name.toLowerCase().includes(texto);
             });
 
-            mostrarPerfiles(resultado);
+            mostrarPerfiles(resultado, campo.value.trim());
+        }
 
+        const busquedaInicial = parametros.get("query") || "";
+        campo.value = busquedaInicial;
+
+        campo.addEventListener("input", buscarPerfiles);
+
+        formulario.addEventListener("submit", function(event) {
+            event.preventDefault();
+            buscarPerfiles();
         });
+
+        buscarPerfiles();
 
     });
 }
