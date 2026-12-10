@@ -1,23 +1,16 @@
 
+
 @import url("_theme.css");
-
-
-
 
 html {
     font-size: 100%;
 }
-
-
 
 body {
     margin: 0;
     font-family: var(--primary-font);
     background-color: var(--grey-50);
 }
-
-
-
 
 header {
     background-color: var(--main-color);
@@ -77,18 +70,18 @@ nav {
 .menu-icon {
     display: none;
     width: 24px;
+    height: 24px;
     cursor: pointer;
+    border: none;
+    background: transparent;
+    padding: 0;
 }
 
-.menu-icon span {
+.menu-icon img {
     display: block;
-    height: 3px;
-    background-color: var(--white);
-    margin: 4px 0;
-    border-radius: 2px;
+    width: 24px;
+    height: 24px;
 }
-
-
 
 section {
     max-width: 1200px;
@@ -149,9 +142,6 @@ section h2 {
     background-color: var(--accent-color);
 }
 
-
-
-
 .student-link {
     display: block;
     text-decoration: none;
@@ -162,9 +152,6 @@ section h2 {
     display: inline-block;
     text-decoration: none;
 }
-
-
-
 
 .profile-page section {
     width: 100%;
@@ -246,9 +233,6 @@ section h2 {
     color: var(--accent-color);
 }
 
-
-/* PIE DE PAGINA COMPARTIDO */
-
 footer {
     border-top: 1px solid var(--grey-100);
     text-align: center;
@@ -256,9 +240,6 @@ footer {
     color: var(--grey-200);
     font-size: 0.6875rem;
 }
-
-
-
 
 @media screen and (min-width: 320px) and (max-width: 480px) {
 
@@ -351,9 +332,6 @@ footer {
     }
 }
 
-
-
-
 @media screen and (min-width: 481px) and (max-width: 768px) {
 
     nav {
@@ -423,9 +401,6 @@ footer {
     }
 }
 
-
-
-
 @media screen and (min-width: 769px) and (max-width: 1024px) {
 
     nav {
@@ -482,8 +457,6 @@ footer {
     }
 }
 
-
-
 @media screen and (min-width: 1025px) and (max-width: 1200px) {
 
     nav {
@@ -523,8 +496,8 @@ footer {
     .profile-page .profile-info {
         padding: 20px 25px;
     }
-
 }
+
 .no-results {
     grid-column: 1 / -1;
     text-align: center;
@@ -532,7 +505,6 @@ footer {
     color: var(--accent-color);
     margin: 24px 0;
 }
-
 
 .profile-button {
     display: flex;
@@ -544,12 +516,6 @@ footer {
 
 .profile-button-text {
     display: none;
-}
-
-.menu-icon {
-    border: none;
-    background: transparent;
-    padding: 0;
 }
 
 @media screen and (max-width: 768px) {
@@ -586,6 +552,10 @@ footer {
         display: flex;
         order: 4;
         margin-left: auto;
+    }
+
+    header.menu-open .profile-button .user-icon {
+        display: block;
     }
 
     header.menu-open .profile-button-text {
