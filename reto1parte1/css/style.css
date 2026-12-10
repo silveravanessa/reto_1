@@ -532,3 +532,65 @@ footer {
     color: var(--accent-color);
     margin: 24px 0;
 }
+
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--white);
+    text-decoration: none;
+}
+
+.profile-button-text {
+    display: none;
+}
+
+.menu-icon {
+    border: none;
+    background: transparent;
+    padding: 0;
+}
+
+@media screen and (max-width: 768px) {
+
+    .search-form,
+    .profile-button {
+        display: none;
+    }
+
+    .menu-icon {
+        display: block;
+        order: 2;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    header.menu-open nav {
+        height: auto;
+        min-height: 48px;
+        padding-bottom: 12px;
+        row-gap: 10px;
+    }
+
+    header.menu-open .search-form {
+        display: flex;
+        order: 3;
+        flex: 1 0 100%;
+        width: 100%;
+    }
+
+    header.menu-open .profile-button {
+        display: flex;
+        order: 4;
+        margin-left: auto;
+    }
+
+    header.menu-open .profile-button-text {
+        display: inline;
+        color: var(--white);
+        font-size: 0.75rem;
+    }
+}

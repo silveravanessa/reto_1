@@ -46,6 +46,29 @@ function iniciarPerfil() {
         campo.placeholder = config.name + "...";
         formulario.querySelector("button").textContent = config.search;
 
+        const botonMenu = document.querySelector(".menu-icon");
+        const header = document.querySelector("header");
+        const botonPerfil = document.querySelector(".profile-button");
+
+        botonPerfil.querySelector(".profile-button-text").textContent =
+            config.profile;
+
+        botonPerfil.href = ci ?
+            "profile.html?ci=" + ci + "&lang=" + idioma :
+            "index.html?lang=" + idioma;
+
+        botonMenu.addEventListener("click", function() {
+
+            const abierto = header.classList.toggle("menu-open");
+
+            botonMenu.setAttribute("aria-expanded", abierto);
+            botonMenu.setAttribute(
+                "aria-label",
+                abierto ? "Cerrar menú" : "Abrir menú"
+            );
+
+        });
+
         formulario.addEventListener("submit", function(event) {
 
             event.preventDefault();

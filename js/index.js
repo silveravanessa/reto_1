@@ -48,6 +48,27 @@ function iniciarPagina() {
 
         document.querySelector("footer").textContent = config.copyRight;
 
+        const botonMenu = document.querySelector(".menu-icon");
+        const header = document.querySelector("header");
+        const botonPerfil = document.querySelector(".profile-button");
+
+        botonPerfil.querySelector(".profile-button-text").textContent =
+            config.profile;
+
+        botonPerfil.href = "profile.html?ci=29619836&lang=" + idioma;
+
+        botonMenu.addEventListener("click", function() {
+
+            const abierto = header.classList.toggle("menu-open");
+
+            botonMenu.setAttribute("aria-expanded", abierto);
+            botonMenu.setAttribute(
+                "aria-label",
+                abierto ? "Cerrar menú" : "Abrir menú"
+            );
+
+        });
+
         const lista = document.getElementById("students-list");
 
         function mostrarPerfiles(datos, texto) {
@@ -69,10 +90,8 @@ function iniciarPagina() {
                 const enlace = document.createElement("a");
                 enlace.className = "student-link";
 
-                const direccion = "profile.html?ci=" +
+                enlace.href = "profile.html?ci=" +
                     perfil.ci + "&lang=" + idioma;
-
-                enlace.href = direccion;
 
                 const tarjeta = document.createElement("div");
                 tarjeta.className = "student-card";
@@ -120,8 +139,7 @@ function iniciarPagina() {
             mostrarPerfiles(resultado, campo.value.trim());
         }
 
-        const busquedaInicial = parametros.get("query") || "";
-        campo.value = busquedaInicial;
+        campo.value = parametros.get("query") || "";
 
         campo.addEventListener("input", buscarPerfiles);
 
@@ -136,3 +154,4 @@ function iniciarPagina() {
 }
 
 document.addEventListener("DOMContentLoaded", iniciarPagina);
+
